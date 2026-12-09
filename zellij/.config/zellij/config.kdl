@@ -1,3 +1,5 @@
+default_shell "zsh"
+
 keybinds clear-defaults=true {
     locked {
         bind "Alt g" { SwitchToMode "normal"; }
