@@ -13,6 +13,15 @@ if [[ -f /etc/fedora-release ]]; then
     done
     mapfile -t packages < fedora/packages.txt
     sudo dnf install -y "${packages[@]}"
+elif [[ -f /etc/arch-release ]]; then
+    mapfile -t packages < <(grep -vE '^\s*(#|$)' cachyos/packages.txt)
+    sudo pacman -Syu --needed --noconfirm "${packages[@]}"
+    if command -v paru >/dev/null 2>&1; then
+        paru -S --needed --noconfirm google-cloud-cli bruno-bin
+    fi
+fi
+
+if [[ -f /etc/fedora-release || -f /etc/arch-release ]]; then
     sudo systemctl enable --now docker
     sudo usermod -aG docker "$USER"
     sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -35,3 +44,7 @@ for folder in ${STOW_FOLDERS//,/ }; do
     echo "stow $folder"
     stow -R -t "$HOME" "$folder"
 done
+
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    gh extension list | grep -q 'github/gh-stack' || gh extension install github/gh-stack
+fi

@@ -111,3 +111,7 @@ complete -o nospace -C "$HOMEBREW_PREFIX/bin/terraform" terraform
 
 # dbt aliases
 alias dbtf="$HOME/.local/bin/dbt"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/alessandrolopez/.local/bin:$PATH"
