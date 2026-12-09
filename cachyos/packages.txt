@@ -14,5 +14,6 @@ github-cli
 stow
 kitty
 hyprland
+uv
 flatpak
 cachyos-gaming-meta

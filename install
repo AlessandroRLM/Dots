@@ -40,6 +40,21 @@ if [[ -f /etc/fedora-release ]] && ! rpm -q bruno >/dev/null; then
     sudo dnf install -y "$bruno_rpm"
 fi
 
+install_curl_tool() {
+    local cmd="$1" bin_path="$2" url="$3"
+    if ! command -v "$cmd" >/dev/null 2>&1 && [[ ! -x "$bin_path" ]]; then
+        curl -fsSL "$url" | bash
+    fi
+}
+
+install_curl_tool agy "$HOME/.local/bin/agy" "https://antigravity.google/cli/install.sh"
+install_curl_tool bun "$HOME/.bun/bin/bun" "https://bun.sh/install"
+install_curl_tool claude "$HOME/.local/bin/claude" "https://claude.ai/install.sh"
+
+if command -v uv >/dev/null 2>&1; then
+    uv tool list | grep -q '^odoo-mcp-multi' || uv tool install odoo-mcp-multi
+fi
+
 for folder in ${STOW_FOLDERS//,/ }; do
     echo "stow $folder"
     stow -R -t "$HOME" "$folder"

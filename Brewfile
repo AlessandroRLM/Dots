@@ -88,14 +88,9 @@ brew "gentleman-programming/tap/gga"
 brew "hashicorp/tap/terraform", trusted: true
 # Menu bar usage and status CLI
 brew "steipete/tap/codexbar", trusted: true
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
 go "github.com/fullstorydev/grpcurl/cmd/grpcurl"
 go "github.com/sqlc-dev/sqlc/cmd/sqlc"
 flatpak "com.github.dynobo.normcap"
-flatpak "com.mattjakeman.ExtensionManager"
 flatpak "md.obsidian.Obsidian"
-flatpak "org.gnome.Extensions", remote: "fedora", url: "oci+https://registry.fedoraproject.org"
 npm "@alibaba-group/open-code-review"
 npm "@colbymchenry/codegraph"
-npm "@google/gemini-cli"
