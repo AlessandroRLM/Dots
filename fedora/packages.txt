@@ -16,3 +16,13 @@ docker-compose-plugin
 gh
 google-cloud-cli
 google-cloud-cli-gke-gcloud-auth-plugin
+hyprland
+dms
+quickshell
+matugen
+cava
+qt6-qtmultimedia
+dux-calendar
+dux-search
+dux-greeter
+greetd

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# One-time DMS setup on Hyprland. Run from a Hyprland session after ./install.
+set -euo pipefail
+
+if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+    echo "Run this from a Hyprland session (pick Hyprland at the login screen)." >&2
+    exit 1
+fi
+
+if [[ -f "$HOME/.config/hypr/hyprland.conf" ]]; then
+    echo "$HOME/.config/hypr/hyprland.conf exists, skipping dms setup"
+else
+    dms setup
+fi
+
+dms systemd enable
+
+if systemctl is-enabled --quiet greetd 2>/dev/null; then
+    echo "greetd already enabled, skipping dms-greeter install"
+    exit 0
+fi
+
+echo "dms-greeter install replaces GDM with greetd and ends this session."
+echo "Revert with: sudo systemctl disable greetd && sudo systemctl enable gdm"
+read -rp "Install the DMS greeter now? [y/N] " answer
+if [[ "$answer" == [yY] ]]; then
+    dms-greeter install
+fi
