@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/Dots}"
-STOW_FOLDERS="${STOW_FOLDERS:-zsh,kitty,nvim,zellij}"
+STOW_FOLDERS="${STOW_FOLDERS:-zsh,kitty,nvim,zellij,hypr}"
 BREW_BIN="${BREW_BIN:-/home/linuxbrew/.linuxbrew/bin/brew}"
 
 cd "$DOTFILES"
@@ -17,7 +17,7 @@ elif [[ -f /etc/arch-release ]]; then
     mapfile -t packages < <(grep -vE '^\s*(#|$)' cachyos/packages.txt)
     sudo pacman -Syu --needed --noconfirm "${packages[@]}"
     if command -v paru >/dev/null 2>&1; then
-        paru -S --needed --noconfirm google-cloud-cli bruno-bin
+        paru -S --needed --noconfirm google-cloud-cli bruno-bin dux-calendar-bin dux-greeter-bin
     fi
 fi
 

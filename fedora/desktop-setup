@@ -7,8 +7,8 @@ if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     exit 1
 fi
 
-if [[ -f "$HOME/.config/hypr/hyprland.conf" ]]; then
-    echo "$HOME/.config/hypr/hyprland.conf exists, skipping dms setup"
+if [[ -f "$HOME/.config/hypr/hyprland.conf" || -f "$HOME/.config/hypr/hyprland.lua" ]]; then
+    echo "Hyprland config exists, skipping dms setup"
 else
     dms setup
 fi
